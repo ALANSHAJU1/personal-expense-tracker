@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExpenSight — Personal Expense Tracker</title>
+  <meta name="description" content="A beautiful and intuitive dashboard to manage, track, and analyze your personal expenses in real-time.">
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- App Container -->
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-section">
+        <span class="logo-emoji">💸</span>
+        <h1 class="logo-text">ExpenSight</h1>
+      </div>
+      
+      <!-- Month Selector Controls -->
+      <div class="month-selector-wrapper">
+        <button id="prev-month-btn" class="icon-btn" title="Previous Month" aria-label="Previous Month">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <input type="month" id="current-month-picker" class="current-month-picker" title="Choose specific month">
+        <button id="next-month-btn" class="icon-btn" title="Next Month" aria-label="Next Month">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+      
+      <button id="add-expense-btn" class="primary-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="btn-icon"><path d="M12 5v14M5 12h14"/></svg>
+        Add Expense
+      </button>
+    </header>
+
+    <!-- Main Content Dashboard -->
+    <main class="dashboard-main">
+      
+      <!-- Summary Row (Stats Dashboard) -->
+      <section class="summary-dashboard" aria-label="Monthly Financial Summary">
+        <!-- Card 1: Total Spent -->
+        <div class="stat-card spent-card">
+          <div class="card-glow"></div>
+          <div class="stat-header">
+            <span class="stat-title">Spent This Month</span>
+            <div class="stat-icon-bg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 10a2 2 0 100 4 2 2 0 000-4zM6 8h.01M18 16h.01"/></svg>
+            </div>
+          </div>
+          <div id="total-spent-display" class="stat-value">₹0.00</div>
+          <div class="stat-footer">
+            <span id="transaction-count" class="stat-meta">0 transactions</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Highest Category -->
+        <div class="stat-card peak-card">
+          <div class="card-glow"></div>
+          <div class="stat-header">
+            <span class="stat-title">Top Spending Category</span>
+            <div class="stat-icon-bg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12A10 10 0 1112 2v10h10z"/><path d="M12 2a10 10 0 0110 10H12V2z"/></svg>
+            </div>
+          </div>
+          <div id="peak-category-display" class="stat-value">—</div>
+          <div class="stat-footer">
+            <span id="peak-category-amount" class="stat-meta">₹0.00 spent</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Category Breakdown Progress -->
+        <div class="stat-card breakdown-card">
+          <div class="stat-header">
+            <span class="stat-title">Category Breakdown</span>
+          </div>
+          <div id="category-bars-container" class="category-bars-list">
+            <!-- Populated dynamically via JS -->
+            <div class="skeleton-bar"></div>
+            <div class="skeleton-bar"></div>
+            <div class="skeleton-bar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters & Control Actions -->
+      <section class="filters-section" aria-label="Filters and Search">
+        <div class="filters-grid">
+          <!-- Text Search -->
+          <div class="filter-control search-control">
+            <label for="search-input" class="filter-label">Search Expense</label>
+            <div class="search-input-wrapper">
+              <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+              <input type="text" id="search-input" placeholder="e.g., Coffee, rent..." autocomplete="off">
+            </div>
+          </div>
+
+          <!-- Category Selector -->
+          <div class="filter-control">
+            <label for="category-filter" class="filter-label">Category</label>
+            <select id="category-filter">
+              <option value="">All Categories</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Bills">Bills</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <!-- Date From -->
+          <div class="filter-control">
+            <label for="date-from-filter" class="filter-label">From Date</label>
+            <input type="date" id="date-from-filter">
+          </div>
+
+          <!-- Date To -->
+          <div class="filter-control">
+            <label for="date-to-filter" class="filter-label">To Date</label>
+            <input type="date" id="date-to-filter">
+          </div>
+          
+          <!-- Clear Filters -->
+          <div class="filter-actions">
+            <button id="clear-filters-btn" class="secondary-btn" title="Reset Filters">
+              Reset Filters
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- List of Expenses -->
+      <section class="list-section" aria-label="List of expenses">
+        <div class="list-header-row">
+          <h2 class="list-title">Expenses <span class="list-sort-indicator">(Newest First)</span></h2>
+          <span id="filtered-count" class="badge">Showing 0 entries</span>
+        </div>
+
+        <!-- Expenses List Container -->
+        <div id="expense-list-container" class="expense-list">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Empty State UI -->
+        <div id="empty-state" class="empty-state hidden">
+          <div class="empty-icon-wrapper">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg>
+          </div>
+          <h3 class="empty-title">No expenses found</h3>
+          <p class="empty-text">Try tweaking your search filters or add a new expense transaction to get started.</p>
+          <button id="empty-add-btn" class="accent-outline-btn">Create Expense</button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Glassmorphic Add/Edit Modal Dialog -->
+    <div id="expense-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modal-title">Add Expense</h2>
+          <button id="modal-close-btn" class="modal-close-btn" aria-label="Close modal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        
+        <form id="expense-form" novalidate>
+          <input type="hidden" id="expense-id">
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expense-title" class="form-label required-field">Title</label>
+              <input type="text" id="expense-title" placeholder="Coffee at Starbucks" required maxlength="150" autocomplete="off">
+              <span id="title-error" class="input-error-msg"></span>
+            </div>
+          </div>
+
+          <div class="form-row split">
+            <div class="form-group">
+              <label for="expense-amount" class="form-label required-field">Amount</label>
+              <div class="amount-input-wrapper">
+                <span class="currency-prefix">₹</span>
+                <input type="number" id="expense-amount" placeholder="0.00" step="0.01" min="0.01" required>
+              </div>
+              <span id="amount-error" class="input-error-msg"></span>
+            </div>
+            
+            <div class="form-group">
+              <label for="expense-category" class="form-label required-field">Category</label>
+              <select id="expense-category" required>
+                <option value="" disabled selected>Select...</option>
+                <option value="Food">Food</option>
+                <option value="Transport">Transport</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Bills">Bills</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Other">Other</option>
+              </select>
+              <span id="category-error" class="input-error-msg"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expense-date" class="form-label">Date (Defaults to Today)</label>
+              <input type="date" id="expense-date">
+              <span id="date-error" class="input-error-msg"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="expense-note" class="form-label">Note (Optional)</label>
+              <textarea id="expense-note" placeholder="Add additional details or notes here..." rows="3" maxlength="500"></textarea>
+            </div>
+          </div>
+
+          <div id="form-summary-error" class="form-summary-error hidden"></div>
+
+          <div class="modal-footer">
+            <button type="button" id="modal-cancel-btn" class="secondary-btn">Cancel</button>
+            <button type="submit" id="modal-submit-btn" class="primary-btn">Save Expense</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Client JavaScript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+[
+  {
+    "id": "5d9f822f-082b-4fa5-b410-402799c730b0",
+    "title": "Coffee at Starbucks",
+    "amount": 7.5,
+    "category": "Food",
+    "date": "2026-06-18",
+    "note": "Morning brew",
+    "createdAt": "2026-06-18T05:38:19.561Z",
+    "updatedAt": "2026-06-18T05:40:00.676Z"
+  },
+  {
+    "id": "0631b906-f7d2-401e-bcfc-c7620937faf6",
+    "title": "Monthly Gas",
+    "amount": 45,
+    "category": "Transport",
+    "date": "2026-06-18",
+    "note": "Commute",
+    "createdAt": "2026-06-18T05:39:17.604Z"
+  },
+  {
+    "id": "2a871120-4009-4c2c-8411-fc0d6bc2eaf9",
+    "title": "Cinema",
+    "amount": 120,
+    "category": "Entertainment",
+    "date": "2026-06-17",
+    "note": "Watched the cinema Karrup",
+    "createdAt": "2026-06-18T05:50:37.939Z"
+  },
+  {
+    "id": "8e772ce6-b901-4f5d-9929-8fe0fab961d3",
+    "title": "Dinner",
+    "amount": 201,
+    "category": "Food",
+    "date": "2026-06-18",
+    "note": "",
+    "createdAt": "2026-06-18T06:16:38.406Z",
+    "updatedAt": "2026-06-18T06:43:17.386Z"
+  },
+  {
+    "id": "44a6c759-beca-4538-b45c-d085c9c63457",
+    "title": "Shirt",
+    "amount": 750,
+    "category": "Shopping",
+    "date": "2026-06-17",
+    "note": "Bought a shirt from mall",
+    "createdAt": "2026-06-18T06:25:57.853Z"
+  },
+  {
+    "id": "9af9832a-49f7-4bf7-a568-32292d07fc45",
+    "title": "Electricity Bill",
+    "amount": 780,
+    "category": "Bills",
+    "date": "2026-05-18",
+    "note": "Payed current bill via google pay",
+    "createdAt": "2026-06-18T06:48:34.660Z"
+  }
+]
